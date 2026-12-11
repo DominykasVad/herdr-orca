@@ -27,6 +27,7 @@ import { spaceFolder, checkoutKey, readCheckout } from "../git/checkouts.js";
 import { findRepoIcon, pickedIcon } from "../git/project-icons.js";
 import { loadSettings, duration } from "../settings.js";
 import { findNode } from "./find-node.js";
+import { isCollapsed, trackWidth } from "./collapse.js";
 import { TEXT, Icon, IconButton, Badge } from "./ui.js";
 import { HOVER_KEY, LIVE_KEY } from "./card.js";
 import { noteOf, openNote } from "./notes.js";
@@ -1505,7 +1506,7 @@ export class Spaces {
 
   render() {
     const t = theme();
-    const collapsed = (this.width ?? findNode(layout(), "sidebar")?.size?.px ?? Infinity) < 160;
+    const collapsed = isCollapsed(this.width);
     this.agents.refresh();
     const rows = this.grouped(t, collapsed);
     this.scrollToActive();
@@ -1517,11 +1518,7 @@ export class Spaces {
       .min_h(0)
       .bg(t.chrome)
       .text_size(TEXT.body)
-      .on_size_change((size, cx) => {
-        const wasCollapsed = (this.width ?? Infinity) < 160;
-        this.width = size.width;
-        if (wasCollapsed !== this.width < 160) cx.notify();
-      })
+      .on_size_change(trackWidth(this))
       .child(
         h_flex()
           .h(31)

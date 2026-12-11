@@ -18,21 +18,19 @@ import {
   window,
   layout,
 } from "herdr";
-import { findNode, hasSpacesView } from "./find-node.js";
+import { hasSpacesView } from "./find-node.js";
+import { RAIL, sidebarPx, isCollapsed, trackWidth } from "./collapse.js";
 import { TEXT, Icon, IconButton, GroupHeader, Menu, MenuLabel, MenuOption } from "./ui.js";
 
-// The sidebar's rail goes by its width, not a flag: dragging its edge narrows it too.
-const narrow = () => (findNode(layout(), "sidebar")?.size?.px ?? Infinity) < 160;
-
 // To the rail (on macOS wide enough for the traffic lights), or back to the width it had.
+// The rail goes by the sidebar's width, not a flag: dragging its edge narrows it too.
 function toggleSidebar() {
-  const width = findNode(layout(), "sidebar")?.size?.px;
-  if (!narrow()) setShared("sidebar.width", width);
-  // Mods edited before the rail went by width still read the flag.
-  setShared("sidebar.collapsed", !narrow());
+  const width = sidebarPx();
+  const narrow = width < RAIL;
+  if (!narrow) setShared("sidebar.width", width);
   run("layout.resize", {
     id: "sidebar",
-    px: narrow() ? (shared("sidebar.width") ?? 268) : window()?.platform === "macos" ? 76 : 44,
+    px: narrow ? (shared("sidebar.width") ?? 268) : window()?.platform === "macos" ? 76 : 44,
   });
 }
 
@@ -390,6 +388,7 @@ export class Agents {
       .border_t(1)
       .border_color(t.border)
       .text_size(TEXT.body)
+      .on_size_change(trackWidth(this))
       .when(!view.collapsed, (el) => el.child(this.heading(view.sort, t)))
       .when(view.list.length === 0 && !view.collapsed, (el) => el.child(this.emptyMessage(t)))
       .child(
@@ -420,7 +419,8 @@ export class Agents {
     this.prunePins(all);
     // A sub-agent with a pane shows nested under its listed parent, not twice. The rail has no nesting.
     const parentOf = new Map(all.map((k) => [k.address, k.parent]));
-    const unordered = narrow()
+    const collapsed = isCollapsed(this.width);
+    const unordered = collapsed
       ? listedAgents
       : listedAgents.filter((a) => this.pins.includes(a.address) || !this.listed.has(parentOf.get(a.address)));
 
@@ -439,7 +439,7 @@ export class Agents {
       all,
       now,
       byPriority,
-      collapsed: narrow(),
+      collapsed,
       shown: focused()?.agent,
       list,
       label,

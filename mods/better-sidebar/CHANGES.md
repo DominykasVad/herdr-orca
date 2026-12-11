@@ -24,6 +24,10 @@ Modified files:
 - `views/panel-toggle.js`: also takes `next-space` / `prev-space`, stepping through spaces in the list's order,
   and `next-agent` / `prev-agent`, stepping through agents as the list draws them (sub-agents under their parent).
 - `views/find-node.js`: `hasSpacesView`.
+- `views/collapse.js` (new): one rail test (under 160px) for spaces, agents and the footer, each by
+  its own measured width so they redraw together during a drag; it saves the width the sidebar
+  settles at to `sidebar.width`, so » after dragging to the rail opens it at that width. The
+  `sidebar.collapsed` flag is no longer written (nothing reads it).
 - `views/ui.js`: exports `RADIUS`.
 - `views/footer.js`: adapted to this layout; "N agents · N need you" while agents show in spaces.
 - `views/agents.js`: sets agent order only when the layout has no spaces list; exports its helpers (status mark, icon, labels, durations) for the spaces list;

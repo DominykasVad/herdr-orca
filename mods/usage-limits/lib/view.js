@@ -1,4 +1,4 @@
-// What the bar and its hover card show, as plain data. Pure: no Herdr imports.
+// What the bar and its panel show, as plain data. Pure: no Herdr imports.
 import { timeLeft, level, pace, ago } from "./format.js";
 import { isShown } from "./prefs.js";
 import { PROVIDERS } from "../providers/index.js";
@@ -61,7 +61,7 @@ function cardRow(w, now, remaining = false) {
   };
 }
 
-// The hover panel: everything known. What's hidden is hidden from the bar only.
+// The panel: everything known. What's hidden is hidden from the bar only.
 export function cardModel(states, now, providers = PROVIDERS, remaining = false) {
   const groups = [];
   for (const p of providers) {
@@ -83,12 +83,6 @@ export function cardModel(states, now, providers = PROVIDERS, remaining = false)
     groups.push(g);
   }
   return { groups, empty: groups.length === 0 };
-}
-
-// The panel opens on limits: settings last only until it closes. It closes closeDelay
-// after the pointer leaves, and nothing reports that, so it's worked out on the way back.
-export function panelOnEnter(panel, leftAt, nowMs, closeDelay) {
-  return leftAt != null && nowMs - leftAt > closeDelay ? "limits" : panel;
 }
 
 // ProviderState: { report: Report|null, lastGood: Report|null, installed: true|false|null }

@@ -1,4 +1,4 @@
-// What the person chose to see on the bar; the hover panel always shows everything.
+// What the person chose to see on the bar; the panel always shows everything.
 // Limits are opt-out lists, so anything new shows by itself. Session numbers are opt-in.
 // Prefs: { hidden: [providerId], hiddenWindows: ["<providerId>:<windowId>"], showResetTime: bool,
 //          showBars: bool, sessionOnBar: ["context"|"calls"|"compactions"] }

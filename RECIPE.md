@@ -39,7 +39,7 @@ at 12,16 over the sidebar. The root background is `canvas`; terminals have 14×1
   and split/zoom/close on the right.
 - **Right panel** (368px, 280–900, hidden until toggled): a stack of **Files** (`files-open-with`)
   and **Changes** (munza's `better-changes`, installed separately).
-- **Status bar** (28px): Claude Code / Codex usage windows (`usage-limits`, left), commands and the
+- **Status bar** (28px): Claude Code / Codex usage windows (`usage-limits`, left; a click opens the details panel, not a hover), commands and the
   machine (`my-status`), a **resource meter** (`resources`, 150px: activity icon, `CPU 12% · 3.8 GB`)
   and a **live ports** count button (`live-ports`, 64px).
 - A 0px block runs `hibernate` (draws nothing; its dialogs are overlays).
